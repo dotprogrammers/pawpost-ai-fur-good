@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PawPost • A gift in their name</title>
+<style>*{box-sizing:border-box} :root{--ink:#22203d;--red:#bd3c27;--green:#075b51;--paper:#fff8e8;--lilac:#ddd5ff;--ease:cubic-bezier(.22,1,.36,1)}body{margin:0;background:#fff9eb;color:var(--ink);font:17px/1.55 'Segoe UI Variable','Segoe UI',system-ui,sans-serif}main{width:min(1160px,92%);margin:auto;padding-bottom:50px}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding:28px 0}a{color:inherit;text-underline-offset:4px}nav{font-size:.91rem;font-weight:650}.brand{font:bold 2rem/1 Georgia,serif;letter-spacing:-2px;text-decoration:none}.brand span{color:var(--red)}h1,h2,h3,p{margin:0 0 16px}h1,h2{font:normal clamp(3rem,7vw,6.4rem)/.99 Georgia,serif;letter-spacing:-.065em;text-wrap:balance}h2{font-size:clamp(2.2rem,4.5vw,4rem)}h3{font-size:1.3rem;letter-spacing:-.03em}em{color:var(--red)}.tag,small{font:700 .76rem/1.45 'Segoe UI',sans-serif;letter-spacing:.12em;text-transform:uppercase}.tag{display:inline-flex;align-items:center;border-radius:50px;background:#f9e8b0;padding:7px 13px;letter-spacing:.08em}.grid{display:grid;grid-template-columns:1.13fr 1fr;gap:24px;align-items:stretch}.shell{padding:7px;background:#fffefa96;border-radius:35px;box-shadow:0 12px 46px #39254e0d,inset 0 0 0 1px #49312a12}.panel{background:white;border-radius:29px;padding:clamp(20px,3vw,44px);height:100%}.dark{background:var(--ink);color:var(--paper)}.teal{background:var(--green);color:white}.lilac{background:var(--lilac)}.peach{background:#ffc7b8}.sun{background:#ffdc75}button,.cta,input,select{font:inherit;color:inherit}button,.cta{border:0;display:inline-flex;align-items:center;justify-content:center;gap:16px;border-radius:50px;font-weight:700;cursor:pointer;background:var(--ink);color:white;padding:13px 22px;text-decoration:none;transition:transform .32s var(--ease),background .32s var(--ease)}button:hover,.cta:hover{transform:translateY(-2px);background:var(--green)}button:active,.cta:active{transform:scale(.98)}.cta i,button i{font-style:normal;color:var(--ink);background:#ffdc75;display:grid;place-items:center;border-radius:50%;width:30px;height:30px;transition:transform .35s var(--ease)}button:hover i,.cta:hover i{transform:translate(2px,-2px)}button:disabled{opacity:.55;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid #cc6916;outline-offset:4px}input,select{border:2px solid #48306324;border-radius:14px;background:white;color:var(--ink);padding:11px 13px;min-width:0;width:100%;margin-top:5px}label{display:block;font-weight:650;margin:10px 0}.muted{font-size:.91rem;opacity:.84}footer{padding:40px 0 0;font-size:.9rem}section{margin:30px 0;scroll-margin-top:28px}article,.enter{animation:appear .65s var(--ease) both}@keyframes appear{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}[hidden]{display:none!important}@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}.panel{padding:21px}header{padding:18px 0}body{font-size:16px}h1{font-size:clamp(2.8rem,12.5vw,4.6rem)}nav{font-size:.85rem}.shell{padding:5px}section{margin:20px 0}}@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}@media print{*{print-color-adjust:exact}body{font-size:11pt}.shell,article{break-inside:avoid}nav,button{display:none}h1{font-size:40pt}h2{font-size:25pt}}
+</style>
+<style>
+#stage{background:radial-gradient(circle at 20% 10%,#ffdf95,transparent 35%),repeating-linear-gradient(130deg,#f6a398 0 19px,#ffaa9d 19px 38px);display:flex;align-items:center;flex-direction:column;justify-content:center;gap:22px}
+#card{width:86%;max-width:410px;transform:rotate(-3deg);box-shadow:0 22px 34px #511a2926;margin:18px auto;aspect-ratio:4/5;background:var(--paper)}h1{font-size:clamp(3rem,5vw,4.95rem)}#checkout{width:100%;margin:12px 0}.thin{background:#f3f1fc;color:var(--ink);padding:8px 13px;font-size:.91rem}.thin:hover,.thin[aria-pressed=true]{background:var(--ink);color:white}#file{font-size:.9rem}#swatches{display:flex;gap:4px}#swatches span{width:22px;height:22px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px #0001}.choice{display:flex;gap:8px;flex-wrap:wrap}.choice button{flex:auto}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}#receipt{padding:20px;background:#d9f5e3;border-radius:20px}#note{margin:0}.detail{font-size:15px}#why{max-width:740px;margin:40px auto}summary{cursor:pointer;font-weight:700;margin-bottom:14px}.warn{color:#a32b18;font-weight:bold}#save{margin-bottom:10px}#reset{font-size:.9rem}@media(max-width:760px){#card{max-width:270px;margin:8px auto}#stage{gap:12px}.fields{grid-template-columns:1fr} .fields label{margin:4px 0}}
+</style>
+<main>
+<header><a class="brand" href="./index.html">Paw<span>Post ✦</span></a><nav><a href="#why">How it works</a><span class="tag">Demo · No charges</span></nav></header>
+<div class="grid">
+<article class="shell"><div class="panel" id="stage">
+<canvas id="card" width="1080" height="1350" role="img" aria-label="Preview of your digital gift card"></canvas>
+<div id="swatches" aria-hidden="true"></div>
+<div class="choice"><button class="thin" id="original" aria-pressed="false">Original</button><button class="thin" id="cut" aria-pressed="false">Median cut</button><button class="thin" id="learn" aria-pressed="false">Classic</button><button class="thin" id="focus" aria-pressed="true">Focus</button></div>
+<div class="detail" id="metric" aria-live="polite"></div>
+</div></article>
+<article class="shell"><div class="panel">
+<small>A digital gift for animal lovers</small>
+<h1>Send love.<br><em>Help a rescue.</em></h1>
+<p>Turn a favorite pet photo into a digital print. Dedicate a shelter gift to someone you love.</p>
+<form id="gift">
+<label for="file">1 &nbsp; Choose a photo or try Pip</label>
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp">
+<div class="line"><span class="muted">Stays on this device · 8 MB max</span><button id="reset" class="thin" type="button">Use Pip</button></div>
+<p id="error" class="warn" role="alert"></p>
+<div id="crop" hidden><label>Reframe the square crop<input id="pan" type="range" min="0" max="100" value="50"></label></div>
+<div class="fields"><label>Pet’s name<input id="pet" maxlength="22" value="Pip" required pattern=".*\S.*"></label><label>Dedicated to<input id="recipient" maxlength="24" value="Alex" required pattern=".*\S.*"></label></div>
+<label for="fund">2 &nbsp; Pick a cause</label>
+<select id="fund"><option>Haven House · Food fund</option><option>Little Oaks · Rescue fund</option><option>Kindred Cats · Care fund</option></select>
+<label>3 &nbsp; Gift amount in USD</label>
+<div class="choice" id="amounts"><button type="button" class="thin" aria-pressed="false">$3</button><button type="button" class="thin" aria-pressed="true">$5</button><button type="button" class="thin" aria-pressed="false">$10</button><button type="button" class="thin" aria-pressed="false">$20</button></div>
+<button id="checkout" disabled>Simulate a $5 gift <i>→</i></button>
+<p id="note" class="muted">Fictional shelters. No money moves. You’ll get a downloadable card to share yourself.</p>
+</form>
+<div id="receipt" tabindex="-1" hidden><h3>Demo gift complete</h3><p id="details"></p><a class="cta" download="PawPost.png" id="save">Save your card <i>↓</i></a><div class="muted">No payment taken or email sent. This is a keepsake, never proof of donation.</div><button class="thin" id="another">Make another</button></div>
+</div></article>
+</div>
+<details id="why" open><summary>How the portrait and gift work</summary>
+<p>Place your pet near the center. Focus gives central colors twice the weight and tries two starting palettes. For a pet near the edge, try Classic. Both learn up to eight inks from one in four pixels. Color error measures how closely the other pixels match across the whole crop. Lower is closer to the original.</p>
+<p>In a live pilot, a verified shelter would own the checkout and receive the gift directly, less processing fees. PawPost would take no cut. This demo only simulates the checkout and creates a shareable PNG. It records no donations.</p>
+</details>
+</main><script>// PawPost. Integer sRGB, stable sort and round-half-up match the notebook.
+function fitPalette(pixels, width=96) {
+  const train=pixels.filter((_,i)=>(i%width+Math.floor(i/width)*3)%4===0);
+  const channels=[0,1,2];
+  function mean(group){
+    const sum=[0,0,0];
+    for(const p of group)for(const c of channels)sum[c]+=p[c];
+    return sum.map(v=>Math.round(v/group.length));
+  }
+  let groups=[train.slice()];
+  for(let level=0;level<3;level++){
+    groups=groups.flatMap(group=>{
+      const range=channels.map(c=>{
+        let lo=255,hi=0;
+        for(const p of group){lo=Math.min(lo,p[c]);hi=Math.max(hi,p[c])}
+        return hi-lo
+      });
+      const c=range.indexOf(Math.max(...range));
+      group.sort((a,b)=>a[c]-b[c]);
+      const half=Math.floor(group.length/2);
+      return [group.slice(0,half),group.slice(half)]
+    });
+  }
+  const base=groups.map(mean);
+  function refine(samples,start){
+  let palette=start;
+  for(let step=0;step<12;step++){
+    const bins=palette.map(()=>[]);
+    for(const p of samples)bins[nearest(p,palette)].push(p);
+    const next=bins.map((g,i)=>g.length?mean(g):palette[i]);
+    if(next.flat().every((v,i)=>v===palette[Math.floor(i/3)][i%3]))break;
+    palette=next;
+  }
+  return palette;
+  }
+  const weights=[];
+  for(let i=0;i<pixels.length;i++){
+    const x=i%width,y=Math.floor(i/width);
+    if((x+3*y)%4===0)weights.push((x-47.5)**2+(y-47.5)**2<=900?2:1);
+  }
+  const samples=train.flatMap((p,i)=>weights[i]===2?[p,p]:[p]);
+  const seeds=[mean(samples)], distances=train.map(()=>Infinity);
+  const d2=(p,q)=>(p[0]-q[0])**2+(p[1]-q[1])**2+(p[2]-q[2])**2;
+  for(let k=0;k<7;k++){
+    let max=-1,best=0;
+    train.forEach((p,i)=>{
+      distances[i]=Math.min(distances[i],d2(p,seeds[k]));
+      const score=distances[i]*weights[i];
+      if(score>max){max=score;best=i}
+    });
+    seeds.push(train[best]);
+  }
+  const cost=cs=>samples.reduce((s,p)=>s+d2(p,cs[nearest(p,cs)]),0);
+  const a=refine(samples,base),b=refine(samples,seeds);
+  return {palette:refine(train,base),base,focus:cost(a)<=cost(b)?a:b};
+}
+function nearest(p,palette){
+  let best=Infinity,idx=0;
+  for(let k=0;k<palette.length;k++){
+    const c=palette[k],d=(p[0]-c[0])**2+(p[1]-c[1])**2+(p[2]-c[2])**2;
+    if(d<best){best=d;idx=k}
+  }
+  return idx;
+}
+if(typeof module!=='undefined') module.exports={fitPalette,nearest};
+
+
+'use strict';
+const $=id=>document.getElementById(id), ctx=$('card').getContext('2d');
+const bitmap=document.createElement('canvas'), g=bitmap.getContext('2d',{willReadFrequently:true});
+bitmap.width=bitmap.height=96;
+let photo, pixels, model, amount=5, mode='focus', revision=0, completed=false;
+function line(t,y,font,max=940,color='#22203d'){
+  ctx.fillStyle=color;ctx.font=font;ctx.textAlign='center';ctx.fillText(t,540,y,max)
+}
+function paint(){
+  if(!model)return;
+  const palette=mode==='focus'?model.focus:mode==='learn'?model.palette:mode==='cut'?model.base:null;
+  let err=0,n=0;
+  const output=g.createImageData(96,96);
+  pixels.forEach((p,i)=>{
+    const q=palette?palette[nearest(p,palette)]:p;
+    output.data.set([...q,255],4*i);
+    if((i%96+3*Math.floor(i/96))%4!==0){for(let j=0;j<3;j++)err+=(p[j]-q[j])**2;n+=3}
+  });
+  g.putImageData(output,0,0);
+  ctx.fillStyle='#fff9e9';ctx.fillRect(0,0,1080,1350);
+  line('P A W P O S T     ✦     R E S C U E    E D I T I O N',92,'bold 32px sans-serif');
+  ctx.fillStyle='#22203d';ctx.fillRect(112,142,856,856);
+  ctx.fillStyle='#fff9e9';
+  for(let i=0;i<22;i++){
+    for(const [x,y] of [[112,150+i*40],[968,150+i*40],[120+i*40,142],[120+i*40,998]]){
+      ctx.beginPath();ctx.arc(x,y,12,0,Math.PI*2);ctx.fill()
+    }
+  }
+  ctx.imageSmoothingEnabled=false;ctx.drawImage(bitmap,156,186,768,768);
+  line('With love from '+($('pet').value.trim()||'…'),1110,'italic 92px Georgia',940,'#b73d26');
+  line('For '+($('recipient').value.trim()||'…'),1200,'bold 60px Georgia');
+  line($('fund').value+'     /     DEMO GIFT',1300,'bold 32px sans-serif',940,'#075b51');
+  $('swatches').replaceChildren(...(palette||[]).map(p=>{const s=document.createElement('span');s.style.background='rgb('+p.join(',')+')';return s}));
+  $('metric').textContent=palette?new Set(palette.map(p=>p.join())).size+' inks · Color error '+Math.sqrt(err/n).toFixed(2):'Original colors · 96 × 96 crop';
+  for(const key of ['original','cut','learn','focus'])$(key).setAttribute('aria-pressed',key===mode);
+  if(completed)$('save').href=$('card').toDataURL('image/png');
+}
+function fitPhoto(){
+  const w=photo.width,h=photo.height,s=Math.min(w,h),pos=Number($('pan').value)/100;
+  $('crop').hidden=w===h;
+  g.fillStyle='#fff9e9';g.fillRect(0,0,96,96);
+  g.drawImage(photo,(w-s)*pos,(h-s)*pos,s,s,0,0,96,96);
+  const data=g.getImageData(0,0,96,96).data;
+  pixels=Array.from({length:96*96},(_,i)=>[data[i*4],data[i*4+1],data[i*4+2]]);
+  model=fitPalette(pixels);mode='focus';paint();
+}
+async function loadPhoto(file){
+  const token=++revision;
+  $('error').textContent='';$('checkout').disabled=true;
+  try{
+    if(file&&(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>8000000))throw Error();
+    let next;
+    if(file){next=await createImageBitmap(file)}
+    else{next=new Image();next.src=PIP_SRC;await next.decode()}
+    if(revision!==token){next.close?.();return}
+    if(next.width*next.height>32000000||Math.min(next.width,next.height)<32){next.close?.();throw Error()}
+    photo?.close?.();photo=next;
+    $('pan').value=50;fitPhoto();$('checkout').disabled=false
+  }catch{
+    if(revision===token){$('error').textContent='Photo unavailable. Use Pip or choose a valid JPG, PNG or WebP, 32 px minimum, up to 8 MB and 32 megapixels.';$('file').value=''}
+  }
+}
+$('pan').oninput=fitPhoto;
+$('file').onchange=()=>{if($('file').files.length)loadPhoto($('file').files[0])};
+$('reset').onclick=()=>{$('file').value='';$('pet').value='Pip';loadPhoto()};
+for(const key of ['pet','recipient','fund'])$(key).oninput=paint;
+for(const key of ['original','cut','learn','focus'])$(key).onclick=()=>{mode=key;paint()};
+for(const b of $('amounts').children)b.onclick=()=>{
+  for(const a of $('amounts').children)a.setAttribute('aria-pressed',a===b);
+  amount=Number(b.textContent.slice(1));$('checkout').firstChild.textContent='Simulate a $'+amount+' gift ';
+};
+$('gift').onsubmit=e=>{
+  e.preventDefault();
+  if(completed||$('checkout').disabled||![3,5,10,20].includes(amount))return;
+  completed=true;
+  const net=(amount*.97-.30).toFixed(2);
+  $('details').textContent='For '+$('recipient').value.trim()+' · '+$('fund').value+'. A simulated $'+amount+' gift would leave $'+net+' after an illustrative 3% + $0.30 processing fee.';
+  $('gift').hidden=true;$('receipt').hidden=false;
+  paint();$('receipt').focus();
+};
+$('another').onclick=()=>{completed=false;$('receipt').hidden=true;$('gift').hidden=false;$('recipient').focus()};
+
+</script><script>const PIP_SRC="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNjAwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjYwMCI+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9InN1biIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmQ5NjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmOGFmMzIiLz48L2xpbmVhckdyYWRpZW50Pgo8cGF0aCBpZD0ic3BhcmsiIGQ9Ik0wIC0zMlEzIC00IDI1IDBRNCA0IDAgMzJRLTUgMyAtMjUgMFEtNCAtNSAwIC0zMiIgZmlsbD0iI2ZmZjNjOSIvPgo8L2RlZnM+PHBhdGggZmlsbD0idXJsKCNzdW4pIiBkPSJNMCAwSDYwMFY2MDBIMFoiLz4KPGNpcmNsZSBjeD0iMzExIiBjeT0iMzMwIiByPSIyMzkiIGZpbGw9IiNmNzc3NTAiLz4KPHVzZSBocmVmPSIjc3BhcmsiIHg9IjY0IiB5PSIxNTQiLz48dXNlIGhyZWY9IiNzcGFyayIgeD0iNTIwIiB5PSI3NiIvPjx1c2UgaHJlZj0iI3NwYXJrIiB4PSI0NzgiIHk9IjEyNiIvPjx1c2UgaHJlZj0iI3NwYXJrIiB4PSI4MCIgeT0iNDY1Ii8+PHVzZSBocmVmPSIjc3BhcmsiIHg9IjUyOSIgeT0iNDM3Ii8+CjxnIHRyYW5zZm9ybT0icm90YXRlKC04IDMwMCAzMDApIj4KPHBhdGggZD0iTTEzMiA2NTVRMTQ5IDUxNiAyMzggNDM3TDM4MiA0MzZRNDU3IDQ5NyA0ODggNjU1IiBmaWxsPSIjYWU1NTJkIi8+CjxwYXRoIGQ9Ik0yNjkgNDUzUTIyNSA1MDggMjU1IDYzNEgzOTFRNDIzIDU0MCAzNTAgNDUzIiBmaWxsPSIjZmZmM2QyIi8+CjxwYXRoIGQ9Ik0xODEgNDEzUTI5MCA0NzEgNDIzIDQxN0w0MjcgNDgwUTMxOSA1MzMgMTgzIDQ3NFoiIGZpbGw9IiMyMjY4NWIiLz4KPGNpcmNsZSBjeD0iMzA2IiBjeT0iNTEyIiByPSIzNSIgZmlsbD0iI2ZmYmQzNSIvPjxwYXRoIGQ9Ik0zMDYgNTMyQzI0MyA0ODYgMzEwIDQ4MCAzMDYgNTAwQzMyMCA0NzMgMzYyIDQ5NiAzMDYgNTMyWiIgZmlsbD0iI2E2NDUyYyIvPgo8cGF0aCBmaWxsPSIjZmZmM2QyIiBkPSJNMTE0IDMxMVExMTMgMTY3IDIxMCAxMDhRMjgyIDU1IDM1MSAxMDVRNDYyIDExNSA0NzQgMjkxQzUyMiA0NTggMzczIDQ4NiAyOTYgNDc5QzE3NSA0ODUgODAgNDMzIDExNCAzMTFaIi8+CjxwYXRoIGZpbGw9IiNiNTUyMjkiIGQ9Ik0yOTEgOTRRMjUyIDE3NCAyNzggMjE0UTMwOSAyOTUgMjM3IDM0MlExMjQgMzc2IDEyNCAyNDdRMTI4IDk0IDI5MSA5NE0zNjMgMTA2UTMxMCAxOTEgMzM4IDIyNVE0MDcgMjk4IDQ0NSAzMDZMNDU4IDIwNkw0MTIgMTM0WiIvPgo8cGF0aCBmaWxsPSIjNDYyOTJjIiBkPSJNMjEwIDExMUMxMjMgOTMgNjcgMTY5IDM2IDMwN0MxOCA0MTAgMTE5IDQyOCAxNDIgMzM3UTE1MyAxOTMgMjEwIDExMU0zODEgMTE3QzQ3MiA4NiA1MzEgMTc2IDU2MSAzMDFDNTgwIDM5MCA0ODYgNDMxIDQ2NCAzMjNRNDQ1IDE5OSAzODEgMTE3WiIvPgo8cGF0aCBmaWxsPSIjYTU0YjJiIiBkPSJNMTY2IDM2MlExNDQgMzkwIDIwMCAzOTlRMjM2IDM5NCAyMTIgMzY2TTQzMiAzNTBRNDY5IDM5MCA0MDAgMzk4UTM3MiAzODQgMzk5IDM2NCIvPgo8cGF0aCBmaWxsPSIjNDUyNTJiIiBkPSJNMTc2IDI3OUMxNzggMjIxIDIzNyAyMjkgMjM2IDI4M0MyMzIgMzIzIDE3NiAzMjMgMTc2IDI3OU0zNjIgMjY4QzM2NSAyMjAgNDIyIDIxNyA0MjAgMjY4QzQxOCAzMTUgMzYwIDMxNSAzNjIgMjY4Ii8+CjxjaXJjbGUgY3g9IjE5NSIgY3k9IjI2MyIgcj0iMTAiIGZpbGw9IiNmZmYzZDIiLz48Y2lyY2xlIGN4PSIzODEiIGN5PSIyNTIiIHI9IjEwIiBmaWxsPSIjZmZmM2QyIi8+CjxwYXRoIGZpbGw9IiM0NzI2MmMiIGQ9Ik0yNDUgMzc0UTMwMCA0MDUgMzYxIDM2OEMzNTggNDc5IDI1MSA0ODMgMjQ1IDM3NFoiLz4KPHBhdGggZmlsbD0iI2Y1NzI2NiIgZD0iTTI2NSA0MzdRMjgyIDM4OCAzMzkgNDIwQzMyNiA0NTYgMjg5IDQ2MSAyNjUgNDM3WiIvPgo8cGF0aCBmaWxsPSIjZmZmM2QyIiBkPSJNMjk4IDMxOUMxODQgMjc1IDE3MSA0NDYgMzAwIDM4MkM0MjUgNDM4IDQxMCAyOTEgMjk4IDMxOVoiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDYyOTJjIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik0zMDAgMzYwVjM3OFEyNTMgNDIwIDIyMiAzNzdNMzAwIDM3OFEzMzkgNDEzIDM3NiAzNzIiLz4KPHBhdGggZD0iTTI1OCAzMzZDMjQ2IDMwMCAzNDMgMjkzIDM0MyAzMjZDMzM3IDM2NyAyODcgMzg2IDI1OCAzMzYiIGZpbGw9IiM0NjI5MmMiLz4KPGVsbGlwc2UgY3g9IjI4NCIgY3k9IjMyMyIgcng9IjEyIiByeT0iNiIgZmlsbD0iI2ZmZjNkMiIvPgo8L2c+PC9zdmc+Cg==";loadPhoto()</script></html>
